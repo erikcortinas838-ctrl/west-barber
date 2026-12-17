@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Barber — Barbería en Gijón</title>
+<meta name="description" content="West Barber, barbería urbana en Gijón desde 2013. Cortes modernos, degradados, barba y productos de cuidado.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ PALETA: negro / blanco / rojo ============ */
+  :root{
+    --bg:        #000000;
+    --bg-2:      #0a0a0a;
+    --bg-3:      #141414;
+    --cream:     #ffffff;
+    --accent:    #d62828;   /* rojo principal */
+    --accent-soft:#ff4d5e;  /* rojo claro para hover */
+    --muted:     #a0a0a0;
+    --line:      rgba(255,255,255,.14);
+    --nav-h:     76px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--cream);
+    font-family:'Inter', system-ui, sans-serif; font-weight:300;
+    line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  section{ scroll-margin-top:var(--nav-h); }
+  .wrap{ width:100%; max-width:1180px; margin:0 auto; padding:0 28px; }
+
+  .display{ font-family:'Playfair Display', serif; font-weight:500; line-height:1.1; letter-spacing:-.01em; }
+  .eyebrow{ font-family:'Bebas Neue', sans-serif; letter-spacing:.28em; font-size:.85rem; color:var(--accent); text-transform:uppercase; }
+  .lead{ font-size:1.05rem; color:var(--muted); max-width:56ch; }
+
+  /* NAV */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+    display:flex; align-items:center;
+    transition:background .4s ease, backdrop-filter .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{ background:rgba(0,0,0,.85); backdrop-filter:blur(14px); border-bottom-color:var(--line); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; width:100%; }
+  .logo{ font-family:'Bebas Neue', sans-serif; font-size:1.5rem; letter-spacing:.12em; color:var(--cream); }
+  .logo span{ color:var(--accent); }
+  .nav-links{ display:flex; gap:34px; list-style:none; }
+  .nav-links a{
+    font-size:.82rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--muted); position:relative; padding:6px 0; transition:color .3s;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--accent); transition:width .35s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--cream); }
+  .nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+  .nav-cta{
+    font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
+    padding:11px 22px; border:1px solid var(--accent); color:var(--accent);
+    transition:background .3s, color .3s;
+  }
+  .nav-cta:hover{ background:var(--accent); color:var(--cream); }
+  .burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
+  .burger span{ width:24px; height:1.5px; background:var(--cream); transition:transform .3s, opacity .3s; }
+  .burger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  /* HERO */
+  .hero{ min-height:100svh; display:flex; align-items:center; position:relative; overflow:hidden; padding-top:var(--nav-h); }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 75% 25%, rgba(214,40,40,.18), transparent 55%),
+      radial-gradient(circle at 15% 80%, rgba(214,40,40,.08), transparent 50%),
+      var(--bg);
+  }
+  .hero::after{
+    content:''; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 9px);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:2; }
+  .hero .eyebrow{ margin-bottom:26px; }
+  .hero h1{ font-size:clamp(2.8rem, 8vw, 6rem); margin-bottom:26px; }
+  .hero h1 em{ font-style:italic; color:var(--accent); }
+  .hero .lead{ font-size:1.15rem; margin-bottom:42px; }
+  .btn-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-size:.8rem; letter-spacing:.16em; text-transform:uppercase;
+    padding:16px 32px; border:1px solid var(--accent); color:var(--accent);
+    transition:background .3s, color .3s, transform .3s; display:inline-block;
+  }
+  .btn:hover{ background:var(--accent); color:var(--cream); transform:translateY(-2px); }
+  .btn.solid{ background:var(--accent); color:var(--cream); }
+  .btn.solid:hover{ background:var(--accent-soft); border-color:var(--accent-soft); }
+  .scroll-hint{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:2;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted);
+  }
+  .scroll-hint::after{ content:''; width:1px; height:46px; background:linear-gradient(var(--accent), transparent); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+
+  /* SECCIONES */
+  .section{ padding:120px 0; }
+  .section.alt{ background:var(--bg-2); }
+  .section-head{ margin-bottom:64px; }
+  .section-head h2{ font-size:clamp(2rem, 4.5vw, 3.2rem); margin-top:14px; }
+  .section-head .eyebrow{ display:block; }
+
+  /* NOSOTROS */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .about-text p + p{ margin-top:20px; }
+  .about-text .display{ font-size:clamp(1.6rem, 3vw, 2.2rem); margin-bottom:24px; color:var(--cream); }
+
+  .ph{
+    position:relative; aspect-ratio:4/5;
+    background:linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .ph::before{
+    content:''; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(-45deg, rgba(214,40,40,.06) 0px, rgba(214,40,40,.06) 1px, transparent 1px, transparent 12px);
+  }
+  .ph-label{
+    position:relative; font-family:'Bebas Neue', sans-serif;
+    letter-spacing:.2em; font-size:.85rem; color:var(--muted);
+    text-align:center; padding:0 20px;
+  }
+
+  /* PERSONAL */
+  .staff{ display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; }
+  .barber{
+    border:1px solid var(--line); background:var(--bg); padding:0 0 30px;
+    transition:border-color .35s, transform .35s;
+  }
+  .barber:hover{ border-color:rgba(214,40,40,.6); transform:translateY(-4px); }
+  .barber .ph{ aspect-ratio:1/1; border:none; border-bottom:1px solid var(--line); }
+  .barber-body{ padding:24px 26px 0; }
+  .barber-name{ font-family:'Playfair Display', serif; font-size:1.4rem; margin-bottom:8px; }
+  .barber-role{
+    font-family:'Bebas Neue', sans-serif; letter-spacing:.2em; font-size:.78rem;
+    color:var(--accent); margin-bottom:14px;
+  }
+  .barber-desc{ font-size:.9rem; color:var(--muted); }
+
+  /* SERVICIOS */
+  .services{ display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .service{
+    background:var(--bg); padding:38px 34px;
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:24px; transition:background .35s;
+  }
+  .section.alt .service{ background:var(--bg-2); }
+  .service:hover{ background:var(--bg-3); }
+  .service-name{ font-family:'Playfair Display', serif; font-size:1.35rem; font-weight:500; margin-bottom:6px; }
+  .service-desc{ font-size:.9rem; color:var(--muted); max-width:38ch; }
+  .service-price{ font-family:'Bebas Neue', sans-serif; font-size:1.7rem; letter-spacing:.05em; color:var(--accent); white-space:nowrap; }
+  .services-note{ margin-top:28px; font-size:.85rem; color:var(--muted); letter-spacing:.04em; }
+
+  /* PRODUCTOS */
+  .products{ display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; }
+  .product{
+    border:1px solid var(--line); background:var(--bg); padding:0 0 26px;
+    transition:border-color .35s, transform .35s;
+  }
+  .product:hover{ border-color:rgba(214,40,40,.6); transform:translateY(-4px); }
+  .product .ph{ aspect-ratio:1/1; border:none; border-bottom:1px solid var(--line); }
+  .product-body{ padding:22px 22px 0; }
+  .product-name{ font-family:'Playfair Display', serif; font-size:1.1rem; margin-bottom:6px; }
+  .product-desc{ font-size:.82rem; color:var(--muted); margin-bottom:14px; min-height:38px; }
+  .product-price{ font-family:'Bebas Neue', sans-serif; font-size:1.35rem; letter-spacing:.06em; color:var(--accent); }
+
+  /* GALERÍA */
+  .gallery{ display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+  .gallery .ph{ aspect-ratio:4/3; }
+
+  /* CONTACTO */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+  .info-block{ margin-bottom:34px; }
+  .info-label{ font-family:'Bebas Neue', sans-serif; letter-spacing:.24em; font-size:.8rem; color:var(--accent); margin-bottom:8px; }
+  .info-value{ font-size:1.15rem; font-weight:300; color:var(--cream); }
+  .info-value small{ display:block; font-size:.9rem; color:var(--muted); margin-top:4px; }
+  .hours{ list-style:none; }
+  .hours li{
+    display:flex; justify-content:space-between; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:.95rem;
+  }
+  .hours li span:last-child{ color:var(--muted); }
+  .hours li.closed span:last-child{ color:var(--accent); }
+
+  /* FORM */
+  .form{ display:flex; flex-direction:column; gap:18px; }
+  .field label{
+    display:block; font-family:'Bebas Neue', sans-serif; letter-spacing:.2em;
+    font-size:.78rem; color:var(--accent); margin-bottom:6px;
+  }
+  .field input, .field textarea{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--line);
+    padding:10px 0; color:var(--cream); font-family:inherit; font-size:1rem;
+    outline:none; transition:border-color .3s;
+  }
+  .field input:focus, .field textarea:focus{ border-bottom-color:var(--accent); }
+  .field textarea{ resize:vertical; min-height:90px; }
+  .form-msg{ font-size:.9rem; color:var(--accent); min-height:1.2em; }
+
+  /* FOOTER */
+  footer{ border-top:1px solid var(--line); padding:52px 0; background:var(--bg-2); }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:20px; font-size:.82rem; color:var(--muted); letter-spacing:.04em;
+  }
+  .footer-inner a:hover{ color:var(--accent); }
+
+  /* WHATSAPP FLOTANTE */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:90;
+    width:56px; height:56px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.6); transition:transform .3s;
+  }
+  .wa-float:hover{ transform:scale(1.08); }
+  .wa-float svg{ width:28px; height:28px; fill:#fff; }
+
+  /* COOKIES */
+  .cookie{
+    position:fixed; bottom:0; left:0; right:0; z-index:95;
+    background:rgba(0,0,0,.97); backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:18px 24px; display:none; align-items:center; justify-content:space-between;
+    gap:20px; flex-wrap:wrap; font-size:.88rem; color:var(--muted);
+  }
+  .cookie.show{ display:flex; }
+  .cookie button{
+    background:var(--accent); color:var(--cream); border:none;
+    padding:10px 24px; font-family:'Bebas Neue', sans-serif;
+    letter-spacing:.18em; font-size:.85rem; cursor:pointer;
+    transition:background .3s;
+  }
+  .cookie button:hover{ background:var(--accent-soft); }
+
+  /* ANIMACIÓN */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal.d1{ transition-delay:.08s; }
+  .reveal.d2{ transition-delay:.16s; }
+  .reveal.d3{ transition-delay:.24s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px){
+    .nav-links{
+      position:fixed; inset:var(--nav-h) 0 auto 0;
+      background:rgba(0,0,0,.98); backdrop-filter:blur(14px);
+      flex-direction:column; align-items:center; gap:0;
+      padding:20px 0 30px; border-bottom:1px solid var(--line);
+      transform:translateY(-120%); transition:transform .45s cubic-bezier(.2,.7,.3,1);
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-links li{ width:100%; text-align:center; }
+    .nav-links a{ display:block; padding:16px 0; font-size:.95rem; }
+    .nav-links a::after{ display:none; }
+    .burger{ display:flex; }
+    .nav-cta{ display:none; }
+    .about-grid, .contact-grid{ grid-template-columns:1fr; gap:44px; }
+    .staff{ grid-template-columns:1fr; }
+    .services{ grid-template-columns:1fr; }
+    .products{ grid-template-columns:repeat(2, 1fr); }
+    .section{ padding:88px 0; }
+  }
+  @media (max-width: 560px){
+    .products{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:1fr; }
+    .service{ padding:28px 22px; }
+    .hero h1{ font-size:2.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#inicio" class="logo">WEST <span>BARBER</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Reservar cita</a>
+    <button class="burger" id="burger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-inner">
+    <p class="eyebrow reveal">Barbería urbana en Gijón · Desde 2013</p>
+    <h1 class="display reveal d1">Cortes<br><em>con calle</em></h1>
+    <p class="lead reveal d2">
+      West Barber nació en el barrio y creció con él. Más de una década
+      cortando, afeitando y escuchando. Estilo urbano, acabados limpios
+      y ese toque que solo da saber lo que llevas entre manos.
+    </p>
+    <div class="btn-row reveal d3">
+      <a href="#servicios" class="btn solid">Ver servicios</a>
+      <a href="#contacto" class="btn">Reservar cita</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Desliza</div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="section" id="nosotros">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">Quiénes somos</span>
+        <h2 class="display" style="margin-top:16px; margin-bottom:26px;">
+          Del barrio de Gijón<br>al detalle del espejo
+        </h2>
+        <p>
+          Abrimos en 2013 con una idea sencilla: hacer bien las cosas
+          y tratar bien a la gente. Eso, con los años, se convierte
+          en algo parecido a una familia.
+        </p>
+        <p>
+          Trabajamos con calma, sin prisas y sin fórmulas enlatadas.
+          Escuchamos lo que pides, te aconsejamos lo que te favorece
+          y te lo hacemos bien. Clásico cuando toca, moderno cuando
+          apetece.
+        </p>
+        <p style="color:var(--accent); font-family:'Playfair Display',serif; font-size:1.15rem; margin-top:28px;">
+          "El mejor corte es el que te hace sentir tú."
+        </p>
+      </div>
+      <div class="ph reveal d1">
+        <span class="ph-label">FOTO DEL LOCAL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="section alt" id="equipo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">El equipo</span>
+      <h2 class="display">Los que cortan</h2>
+      <p class="lead" style="margin-top:18px;">
+        Tres barberos, tres manos y una misma idea: que salgas por
+        la puerta sintiéndote el mejor del barrio.
+      </p>
+    </div>
+
+    <div class="staff">
+      <article class="barber reveal">
+        <div class="ph"><span class="ph-label">FOTO NAHUEL</span></div>
+        <div class="barber-body">
+          <h3 class="barber-name">Nahuel</h3>
+          <div class="barber-role">Fundador · Estilo urbano</div>
+          <p class="barber-desc">
+            Estilo urbano, creatividad, seguridad y precisión.
+            Cortes modernos con personalidad y acabados impecables.
+          </p>
+        </div>
+      </article>
+
+      <article class="barber reveal d1">
+        <div class="ph"><span class="ph-label">FOTO JAIME</span></div>
+        <div class="barber-body">
+          <h3 class="barber-name">Jaime</h3>
+          <div class="barber-role">Barbero · Detallista</div>
+          <p class="barber-desc">
+            Preciso y creativo. Gran atención al detalle y pasión
+            por los cortes modernos.
+          </p>
+        </div>
+      </article>
+
+      <article class="barber reveal d2">
+        <div class="ph"><span class="ph-label">FOTO NICOLÁS</span></div>
+        <div class="barber-body">
+          <h3 class="barber-name">Nicolás</h3>
+          <div class="barber-role">Barbero · Cercano y creativo</div>
+          <p class="barber-desc">
+            Estilo urbano, creatividad y personalidad. Cercano,
+            detallista y apasionado por los cortes limpios y
+            adaptados a cada cliente.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Servicios y precios</span>
+      <h2 class="display">Lo que hacemos</h2>
+    </div>
+
+    <div class="services reveal d1">
+      <div class="service">
+        <div>
+          <div class="service-name">Corte</div>
+          <div class="service-desc">Tijera y máquina, acabado a navaja y lavado.</div>
+        </div>
+        <div class="service-price">13 €</div>
+      </div>
+
+      <div class="service">
+        <div>
+          <div class="service-name">Corte niño</div>
+          <div class="service-desc">Para los más pequeños (menores de 12 años).</div>
+        </div>
+        <div class="service-price">10 €</div>
+      </div>
+
+      <div class="service">
+        <div>
+          <div class="service-name">Barba</div>
+          <div class="service-desc">Perfilado, recorte y aceite para barba.</div>
+        </div>
+        <div class="service-price">9 €</div>
+      </div>
+
+      <div class="service">
+        <div>
+          <div class="service-name">Corte + barba</div>
+          <div class="service-desc">El pack completo. Corte y arreglo de barba.</div>
+        </div>
+        <div class="service-price">20 €</div>
+      </div>
+
+      <div class="service">
+        <div>
+          <div class="service-name">Mechas</div>
+          <div class="service-desc">Decoloración y matización con producto profesional.</div>
+        </div>
+        <div class="service-price">30 €</div>
+      </div>
+
+      <div class="service">
+        <div>
+          <div class="service-name">Mechas + corte</div>
+          <div class="service-desc">Mechas completas y corte a tu medida.</div>
+        </div>
+        <div class="service-price">40 €</div>
+      </div>
+    </div>
+
+    <p class="services-note reveal d2">
+      * Precios orientativos. Consúltanos por packs y bonos para clientes habituales.
+    </p>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section alt" id="productos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tienda</span>
+      <h2 class="display">Productos que vendemos</h2>
+      <p class="lead" style="margin-top:18px;">
+        Seleccionados por nosotros y probad
